@@ -73,7 +73,7 @@ function Navbar({ onBookNow }: NavbarProps) {
           <button
             type="button"
             onClick={handleBookNow}
-            className="hidden h-11 shrink-0 items-center justify-center rounded-full bg-yunova-aqua px-6 text-[17px] font-semibold text-white transition-colors duration-200 hover:bg-yunova-teal md:inline-flex"
+            className="hidden h-11 shrink-0 items-center justify-center rounded-full bg-yunova-aqua px-4 text-sm font-semibold text-white transition-colors duration-200 hover:bg-yunova-teal md:inline-flex"
           >
             BOOK NOW
           </button>

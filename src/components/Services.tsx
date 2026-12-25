@@ -28,7 +28,7 @@ function Services({ onBookNow }: ServicesProps) {
   return (
     <section
       id="services"
-      className="bg-white px-6 py-20 md:px-8 lg:py-28"
+      className="bg-white px-6 py-16 md:px-8 lg:py-18"
     >
       <div className="mx-auto max-w-7xl">
 
@@ -53,24 +53,24 @@ function Services({ onBookNow }: ServicesProps) {
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
 
           {/* Ultrasound */}
-          <article className="group flex flex-col rounded-3xl border border-yunova-navy/10 bg-yunova-paper p-7 transition-all duration-300 hover:-translate-y-1 hover:border-yunova-teal/30 hover:shadow-xl">
+          <article className="group flex flex-col rounded-3xl border border-yunova-navy/60 bg-yunova-navy p-7 transition-all duration-300 hover:-translate-y-1 hover:border-yunova-teal/30 hover:shadow-xl">
 
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-yunova-teal/10 text-yunova-teal transition-colors group-hover:bg-yunova-teal group-hover:text-white">
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-yunova-teal/20 text-yunova-teal/80 transition-colors group-hover:bg-yunova-paper group-hover:text-yunova-navy">
               <Scan size={27} strokeWidth={1.7} />
             </div>
 
-            <h3 className="mt-7 font-manrope text-xl font-bold text-yunova-navy">
+            <h3 className="mt-7 font-manrope text-xl font-bold text-yunova-paper">
               Ultrasound
             </h3>
 
-            <p className="mt-3 flex-1 text-sm leading-7 text-yunova-ink/70">
+            <p className="mt-3 flex-1 text-sm leading-7 text-yunova-paper/70">
               Diagnostic imaging services to support the
               evaluation of various medical conditions.
             </p>
 
             <Link
               to="/services/ultrasound"
-              className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-yunova-teal transition-colors hover:text-yunova-navy"
+              className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-yunova-paper transition-colors hover:text-yunova-paper/75"
             >
               Explore service
               <ArrowUpRight size={17} />
@@ -103,17 +103,17 @@ function Services({ onBookNow }: ServicesProps) {
           </article>
 
           {/* Consultation */}
-          <article className="group flex flex-col rounded-3xl border border-yunova-navy/10 bg-yunova-paper p-7 transition-all duration-300 hover:-translate-y-1 hover:border-yunova-teal/30 hover:shadow-xl">
+          <article className="group flex flex-col rounded-3xl border border-yunova-navy/60 bg-yunova-navy p-7 transition-all duration-300 hover:-translate-y-1 hover:border-yunova-teal/30 hover:shadow-xl">
 
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-yunova-teal/10 text-yunova-teal transition-colors group-hover:bg-yunova-teal group-hover:text-white">
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-yunova-teal/20 text-yunova-teal/80 transition-colors group-hover:bg-yunova-paper group-hover:text-yunova-navy">
               <Stethoscope size={27} strokeWidth={1.7} />
             </div>
 
-            <h3 className="mt-7 font-manrope text-xl font-bold text-yunova-navy">
+            <h3 className="mt-7 font-manrope text-xl font-bold text-yunova-paper">
               Consultation
             </h3>
 
-            <p className="mt-3 flex-1 text-sm leading-7 text-yunova-ink/70">
+            <p className="mt-3 flex-1 text-sm leading-7 text-yunova-paper/70">
               Professional consultation to help you understand
               your diagnostic needs and next steps.
             </p>
@@ -121,7 +121,7 @@ function Services({ onBookNow }: ServicesProps) {
             <button
               type="button"
               onClick={() => handleBooking('Consultation')}
-              className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-yunova-teal transition-colors hover:text-yunova-navy"
+              className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-yunova-paper transition-colors hover:text-yunova-paper/75"
             >
               Book consultation
               <ArrowUpRight size={17} />
