@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import Navbar from '../components/Navbar'
 import Hero from '../components/Hero'
 import Services from '../components/Services'
+import About from '../components/About'
 
 function Home() {
   return (
@@ -12,6 +13,8 @@ function Home() {
       <Hero />
 
       <Services />
+
+      <About />
 
       <main className="flex min-h-screen flex-col items-center justify-center gap-6 bg-yunova-paper px-5">
 
