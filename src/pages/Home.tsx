@@ -4,6 +4,8 @@ import Navbar from '../components/Navbar'
 import Hero from '../components/Hero'
 import Services from '../components/Services'
 import About from '../components/About'
+import Radiologist from '../components/Radiologist'
+import Contact from '../components/Contact'
 
 function Home() {
   return (
@@ -15,6 +17,10 @@ function Home() {
       <Services />
 
       <About />
+
+      <Radiologist />
+
+      <Contact />
 
       <main className="flex min-h-screen flex-col items-center justify-center gap-6 bg-yunova-paper px-5">
 
