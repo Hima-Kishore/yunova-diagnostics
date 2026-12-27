@@ -6,6 +6,7 @@ import Services from '../components/Services'
 import About from '../components/About'
 import Radiologist from '../components/Radiologist'
 import Contact from '../components/Contact'
+import Footer from '../components/Footer'
 
 function Home() {
   return (
@@ -22,7 +23,9 @@ function Home() {
 
       <Contact />
 
-      <main className="flex min-h-screen flex-col items-center justify-center gap-6 bg-yunova-paper px-5">
+      <Footer />
+
+      {/* <main className="flex min-h-screen flex-col items-center justify-center gap-6 bg-yunova-paper px-5">
 
         <img
           src="/images/yunova-logo.png"
@@ -47,7 +50,7 @@ function Home() {
           Explore Services
         </Link>
 
-      </main>
+      </main> */}
     </>
   )
 }
