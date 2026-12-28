@@ -1,10 +1,16 @@
+
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import tailwindcss from '@tailwindcss/vite'
 
-// https://vite.dev/config/
-export default defineConfig({
-  plugins: [react(),
-    tailwindcss(),],
-    base: '/yunova-diagnostics/',
-})
+export default defineConfig(({ command, isPreview }) => ({
+  plugins: [
+    react(),
+    tailwindcss(),
+  ],
+
+  base:
+    command === 'serve' && !isPreview
+      ? '/'
+      : '/yunova-diagnostics/',
+}))

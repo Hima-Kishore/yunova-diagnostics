@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { Menu, X } from 'lucide-react'
+import logo from '../assets/yunova-logo.png'
 
 interface NavbarProps {
   onBookNow?: () => void
@@ -48,8 +49,8 @@ function Navbar({ onBookNow }: NavbarProps) {
             className="navbar-logo shrink-0"
           >
             <img
-              src="/images/yunova-logo.png"
-              alt="YUNOVA Advanced Imaging & Diagnostics"
+              src={logo}
+              alt="YUNOVA Diagnostics"
               className="h-auto w-[136px] sm:w-40"
             />
           </Link>
