@@ -57,12 +57,12 @@ function Navbar({ onBookNow }: NavbarProps) {
 
           {/* Desktop Navigation */}
           <div className="hidden min-w-0 flex-1 items-center justify-center md:flex">
-            <div className="liquid-glass flex h-11 items-center gap-4 rounded-full px-4 lg:gap-6 lg:px-6">
+            <div className="liquid-glass bg-yunova-navy flex h-11 items-center gap-2 rounded-full px-4 lg:gap-3 lg:px-6">
               {navigationLinks.map((item) => (
                 <Link
                   key={item.label}
                   to={item.path}
-                  className="whitespace-nowrap text-sm font-medium text-white transition-colors duration-200 hover:text-yunova-aqua"
+                  className="whitespace-nowrap text-sm font-medium rounded-full px-3 py-2 text-white transition-colors duration-200 hover:text-yunova-aqua hover:bg-yunova-paper/10"
                 >
                   {item.label}
                 </Link>

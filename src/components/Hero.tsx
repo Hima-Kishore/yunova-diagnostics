@@ -63,7 +63,7 @@ function Hero() {
           <div className="absolute -bottom-8 -left-8 h-48 w-48 rounded-full bg-yunova-aqua/50 blur-3xl" />
 
           {/* Main visual card */}
-          <div className="relative aspect-[5/4] overflow-hidden rounded-[2rem] border-2 border-white/45 bg-white/55 p-5 shadow-[0_24px_70px_rgba(0,32,72,0.10)] sm:p-8">
+          <div className="relative aspect-[6/5] overflow-hidden rounded-[2rem] border-2 border-white/45 bg-white/55 p-5 shadow-[0_24px_70px_rgba(0,32,72,0.10)] sm:p-8">
 
             <div className="flex items-center justify-between">
               <div>
@@ -81,7 +81,7 @@ function Hero() {
             </div>
 
             {/* Central graphic */}
-            <div className="relative mt-8 flex h-[73%] items-center justify-center overflow-hidden border-2 border-black/35 rounded-3xl bg-gradient-to-br from-[#E5F4F3] via-[#F1F8F7] to-[#DCECEB]">
+            <div className="relative mt-6 flex h-[73%] items-center justify-center overflow-hidden border-2 border-black/35 rounded-3xl bg-gradient-to-br from-[#E5F4F3] via-[#F1F8F7] to-[#DCECEB]">
 
               <div className="absolute h-64 w-64 rounded-full border border-yunova-aqua/20" />
               <div className="absolute h-48 w-48 rounded-full border-2 border-yunova-aqua/15" />
@@ -106,12 +106,12 @@ function Hero() {
           </div>
 
           {/* Floating service card */}
-          <div className="absolute -left-4 top-[28%] flex items-center gap-3 rounded-2xl border border-white/55 backdrop-blur-xl backdrop-saturate-150 bg-yunova-navy/75 p-3 shadow-lg sm:-left-8 sm:p-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-yunova-paper text-yunova-teal">
+          <div className="absolute -left-4 top-[28%] flex items-center gap-3 rounded-2xl border border-white/55 backdrop-blur-sm backdrop-saturate-150 bg-yunova-navy/55 p-3 shadow-lg sm:-left-8 sm:p-3">
+            <div className="flex md:h-10 md:w-10 h-8 w-8 items-center justify-center rounded-xl bg-yunova-paper text-yunova-teal">
               <ScanLine size={20} />
             </div>
             <div>
-              <p className="text-sm font-semibold text-yunova-paper">
+              <p className="text-xs md:text-sm font-semibold text-yunova-paper">
                 Ultrasound
               </p>
               <p className="text-xs text-yunova-white/80">
@@ -121,12 +121,12 @@ function Hero() {
           </div>
 
           {/* Floating service card */}
-          <div className="absolute -bottom-5 right-0 flex items-center gap-3 rounded-2xl border border-white/55 backdrop-blur-xl backdrop-saturate-150 bg-yunova-navy/75 p-3 shadow-lg sm:-right-5 sm:p-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-yunova-paper text-yunova-teal">
+          <div className="absolute -bottom-5 right-0 flex items-center gap-3 rounded-2xl border border-white/55 backdrop-blur-sm backdrop-saturate-150 bg-yunova-navy/55 p-3 shadow-lg sm:-right-5 sm:p-3">
+            <div className="flex md:h-10 md:w-10 h-8 w-8 items-center justify-center rounded-xl bg-yunova-paper text-yunova-teal">
               <Activity size={20} />
             </div>
             <div>
-              <p className="text-sm font-semibold text-yunova-paper">
+              <p className="text-xs md:text-sm font-semibold text-yunova-paper">
                 X-ray
               </p>
               <p className="text-xs text-yunova-white/80">

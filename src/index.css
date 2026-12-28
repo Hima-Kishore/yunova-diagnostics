@@ -114,12 +114,12 @@ select {
     The navy colour remains dominant.
   */
 
-  background: linear-gradient(
+  /* background: linear-gradient(
     135deg,
     rgba(35, 83, 137, 0.92),
     rgba(0, 48, 99, 0.88) 45%,
     rgba(0, 32, 72, 0.94)
-  );
+  ); */
 
   /* Glass blur */
 
