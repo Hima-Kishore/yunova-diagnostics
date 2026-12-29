@@ -7,6 +7,7 @@ import {
 import Home from './pages/Home'
 import Services from './pages/Services'
 import Ultrasound from './pages/services/Ultrasound'
+import XRay from './pages/services/XRay'
 
 const router = createBrowserRouter(
   [
@@ -21,6 +22,10 @@ const router = createBrowserRouter(
     {
       path: '/services/ultrasound',
       element: <Ultrasound />,
+    },
+    {
+      path: '/services/x-ray',
+      element: <XRay />,
     },
   ],
   {
