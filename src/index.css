@@ -29,7 +29,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 3rem;
 }
 
 body {
@@ -317,8 +317,8 @@ select {
   background-color: var(--color-yunova-aqua);
   color: #ffffff;
 
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 20px;
+  font-weight: 500;
 
   white-space: nowrap;
   cursor: pointer;

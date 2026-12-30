@@ -1,22 +1,25 @@
 
-import { useEffect, useState } from 'react'
-import { Link } from 'react-router'
+import { useCallback, useEffect, useState } from 'react'
 import { Menu, X } from 'lucide-react'
 import logo from '../assets/yunova-logo.png'
+
+import QuickEnquiryModal from './QuickEnquiryModal'
 
 interface NavbarProps {
   onBookNow?: () => void
 }
 
 const navigationLinks = [
-  { label: 'Services', path: '/#services' },
-  { label: 'About', path: '/#about' },
-  { label: 'Radiologist', path: '/#doctor' },
-  { label: 'Contact', path: '/#contact' },
+  { label: 'Services', id: 'services' },
+  { label: 'About', id: 'about' },
+  { label: 'Radiologist', id: 'doctor' },
+  { label: 'Contact', id: 'contact' },
 ]
 
 function Navbar({ onBookNow }: NavbarProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [activeSection, setActiveSection] = useState<string | null>(null)
+  const [isConsultationOpen, setIsConsultationOpen] = useState(false)
 
   // Prevent background scrolling while the mobile menu is open.
   useEffect(() => {
@@ -27,14 +30,69 @@ function Navbar({ onBookNow }: NavbarProps) {
     }
   }, [isMenuOpen])
 
+  // Highlight the homepage section currently in view.
+  useEffect(() => {
+    const sections = navigationLinks
+      .map(({ id }) => document.getElementById(id))
+      .filter((section): section is HTMLElement => section !== null)
+
+    const hero = document.getElementById('home')
+
+    const activationLine = 110
+
+    const observer = new IntersectionObserver(
+      () => {
+        // Keep all navigation items inactive while Hero is visible.
+        if (hero && hero.getBoundingClientRect().bottom > activationLine) {
+          setActiveSection(null)
+          return
+        }
+
+        // Find the section crossing the activation line.
+        const currentSection = sections.find((section) => {
+          const rect = section.getBoundingClientRect()
+
+          return (
+            rect.top <= activationLine &&
+            rect.bottom > activationLine
+          )
+        })
+
+        setActiveSection(currentSection?.id ?? null)
+      },
+      {
+        rootMargin: '-110px 0px -80% 0px',
+        threshold: 0,
+      }
+    )
+
+    if (hero) observer.observe(hero)
+
+    sections.forEach((section) => observer.observe(section))
+
+    return () => observer.disconnect()
+  }, [])
+
   const closeMenu = () => {
     setIsMenuOpen(false)
   }
 
   const handleBookNow = () => {
     closeMenu()
-    onBookNow?.()
+
+    if (onBookNow) {
+      onBookNow()
+      return
+    }
+
+    setIsConsultationOpen(true)
   }
+
+  const closeConsultation = useCallback(() => {
+    setIsConsultationOpen(false)
+  }, [])
+
+  const homeUrl = import.meta.env.BASE_URL
 
   return (
     <>
@@ -43,8 +101,8 @@ function Navbar({ onBookNow }: NavbarProps) {
         <nav className="navbar-container mx-auto flex h-[76px] w-full max-w-7xl items-center justify-between px-5 lg:px-8">
 
           {/* Logo */}
-          <Link
-            to="/"
+          <a
+            href={`${homeUrl}#home`}
             onClick={closeMenu}
             className="navbar-logo shrink-0"
           >
@@ -53,19 +111,26 @@ function Navbar({ onBookNow }: NavbarProps) {
               alt="YUNOVA Diagnostics"
               className="h-auto w-[136px] sm:w-40"
             />
-          </Link>
+          </a>
 
           {/* Desktop Navigation */}
           <div className="hidden min-w-0 flex-1 items-center justify-center md:flex">
             <div className="liquid-glass bg-yunova-navy flex h-11 items-center gap-2 rounded-full px-4 lg:gap-3 lg:px-6">
               {navigationLinks.map((item) => (
-                <Link
-                  key={item.label}
-                  to={item.path}
-                  className="whitespace-nowrap text-sm font-medium rounded-full px-3 py-2 text-white transition-colors duration-200 hover:text-yunova-aqua hover:bg-yunova-paper/10"
+                <a
+                  key={item.id}
+                  href={`${homeUrl}#${item.id}`}
+                  aria-current={
+                    activeSection === item.id ? 'location' : undefined
+                  }
+                  className={`whitespace-nowrap rounded-full px-3 py-2 text-lg font-medium transition-colors duration-200 ${
+                    activeSection === item.id
+                      ? 'bg-yunova-paper/10 text-yunova-aqua'
+                      : 'text-white hover:bg-yunova-paper/10 hover:text-yunova-aqua'
+                  }`}
                 >
                   {item.label}
-                </Link>
+                </a>
               ))}
             </div>
           </div>
@@ -74,7 +139,7 @@ function Navbar({ onBookNow }: NavbarProps) {
           <button
             type="button"
             onClick={handleBookNow}
-            className="hidden h-11 shrink-0 items-center justify-center rounded-full bg-yunova-aqua px-4 text-sm font-semibold text-white transition-colors duration-200 hover:bg-yunova-teal md:inline-flex"
+            className="hidden h-11 shrink-0 items-center justify-center rounded-full bg-yunova-aqua px-4 text-md font-semibold text-white transition-colors duration-200 hover:bg-yunova-teal md:inline-flex"
           >
             BOOK NOW
           </button>
@@ -94,7 +159,6 @@ function Navbar({ onBookNow }: NavbarProps) {
               <Menu size={26} strokeWidth={1.8} />
             )}
           </button>
-
         </nav>
       </header>
 
@@ -110,14 +174,20 @@ function Navbar({ onBookNow }: NavbarProps) {
 
           {/* Navigation Links */}
           {navigationLinks.map((item) => (
-            <Link
-              key={item.label}
-              to={item.path}
+            <a
+              key={item.id}
+              href={`${homeUrl}#${item.id}`}
               onClick={closeMenu}
               tabIndex={isMenuOpen ? 0 : -1}
+              aria-current={
+                activeSection === item.id ? 'location' : undefined
+              }
+              className={
+                activeSection === item.id ? 'text-yunova-aqua' : ''
+              }
             >
               {item.label}
-            </Link>
+            </a>
           ))}
 
           {/* Mobile Book Now */}
@@ -129,9 +199,15 @@ function Navbar({ onBookNow }: NavbarProps) {
           >
             BOOK NOW
           </button>
-
         </div>
       </div>
+
+      {/* Navbar Doctor Consultation Popup */}
+      <QuickEnquiryModal
+        isOpen={isConsultationOpen}
+        enquiryType="Doctor Consultation"
+        onClose={closeConsultation}
+      />
     </>
   )
 }

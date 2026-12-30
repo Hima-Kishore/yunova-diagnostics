@@ -1,5 +1,5 @@
 
-import { useEffect, useState, type FormEvent } from 'react'
+import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { X, Send, CalendarDays, Clock3 } from 'lucide-react'
 
 import {
@@ -14,6 +14,7 @@ import {
   WHATSAPP_NUMBER,
 } from '../utils/whatsappEnquiry'
 
+
 interface QuickEnquiryModalProps {
   isOpen: boolean
   enquiryType: 'Doctor Consultation' | 'Second Opinion'
@@ -25,29 +26,61 @@ export default function QuickEnquiryModal({
   enquiryType,
   onClose,
 }: QuickEnquiryModalProps) {
+  const historyEntryAdded = useRef(false)
+
+  const closeModal = useCallback(() => {
+    if (historyEntryAdded.current) {
+      historyEntryAdded.current = false
+      window.history.back()
+    }
+
+    onClose()
+  }, [onClose])
+
   useEffect(() => {
     if (!isOpen) return
 
+    if (!historyEntryAdded.current) {
+      window.history.pushState(
+        { ...window.history.state, yunovaQuickEnquiry: true },
+        ''
+      )
+
+      historyEntryAdded.current = true
+    }
+
     const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose()
+      if (event.key === 'Escape') {
+        closeModal()
+      }
+    }
+
+    const handlePopState = () => {
+      if (historyEntryAdded.current) {
+        historyEntryAdded.current = false
+        onClose()
+      }
     }
 
     window.addEventListener('keydown', handleEscape)
+    window.addEventListener('popstate', handlePopState)
 
     return () => {
       window.removeEventListener('keydown', handleEscape)
+      window.removeEventListener('popstate', handlePopState)
     }
-  }, [isOpen, onClose])
+  }, [isOpen, onClose, closeModal])
 
   if (!isOpen) return null
 
   return (
     <QuickEnquiryModalContent
       enquiryType={enquiryType}
-      onClose={onClose}
+      onClose={closeModal}
     />
   )
 }
+
 
 interface QuickEnquiryModalContentProps {
   enquiryType: 'Doctor Consultation' | 'Second Opinion'

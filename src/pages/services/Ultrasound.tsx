@@ -1,5 +1,5 @@
 
-import { useEffect, useState, type FormEvent } from 'react'
+import { useState, type FormEvent } from 'react'
 
 import Navbar from '../../components/Navbar'
 import Footer from '../../components/Footer'
@@ -32,21 +32,6 @@ export default function Ultrasound() {
   const [date, setDate] = useState(initialSelection.date)
   const [time, setTime] = useState(initialSelection.time)
   const [message, setMessage] = useState('')
-  const [isSubmitting, setIsSubmitting] = useState(false)
-
-  useEffect(() => {
-  const handlePageShow = (event: PageTransitionEvent) => {
-    if (event.persisted) {
-      setIsSubmitting(false)
-    }
-  }
-
-  window.addEventListener('pageshow', handlePageShow)
-
-  return () => {
-    window.removeEventListener('pageshow', handlePageShow)
-  }
-}, [])
 
   const handleExaminationToggle = (examination: string) => {
     setSelectedExaminations((current) =>
@@ -58,8 +43,6 @@ export default function Ultrasound() {
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-
-    if (isSubmitting) return
 
     if (selectedExaminations.length === 0) {
       window.alert('Please select at least one examination.')
@@ -107,7 +90,6 @@ export default function Ultrasound() {
       'Please contact me to confirm appointment availability.',
     ].join('\n')
 
-    setIsSubmitting(true)
     openWhatsAppEnquiry(enquiryMessage)
   }
 
@@ -139,7 +121,6 @@ export default function Ultrasound() {
                 onTimeChange={setTime}
                 onMessageChange={setMessage}
                 onSubmit={handleSubmit}
-                isSubmitting={isSubmitting}
               />
             </div>
 

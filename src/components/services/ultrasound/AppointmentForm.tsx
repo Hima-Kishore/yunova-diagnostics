@@ -19,7 +19,6 @@ interface AppointmentFormProps {
   onTimeChange: (value: string) => void
   onMessageChange: (value: string) => void
   onSubmit: (event: FormEvent<HTMLFormElement>) => void
-  isSubmitting: boolean
 }
 
 export default function AppointmentForm({
@@ -34,7 +33,6 @@ export default function AppointmentForm({
   onTimeChange,
   onMessageChange,
   onSubmit,
-  isSubmitting,
 }: AppointmentFormProps) {
   return (
     <section className="rounded-2xl border border-yunova-ink/10 bg-white p-5 shadow-sm sm:p-7">
@@ -166,10 +164,9 @@ export default function AppointmentForm({
 
         <button
           type="submit"
-          disabled={isSubmitting}
-          className="flex w-full items-center justify-center gap-2 rounded-full bg-yunova-navy px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-yunova-teal disabled:cursor-not-allowed disabled:opacity-60"
+          className="flex w-full items-center justify-center gap-2 rounded-full bg-yunova-navy px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-yunova-teal"
         >
-          {isSubmitting ? 'Opening WhatsApp...' : 'Send appointment enquiry'}
+          Send appointment enquiry
           <Send size={16} />
         </button>
 

@@ -150,7 +150,7 @@ function Radiologist() {
           </div>
 
           <a
-            href="#contact"
+            href={`${import.meta.env.BASE_URL}#contact`}
             className="mt-9 inline-flex items-center gap-2 rounded-full bg-yunova-navy px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-yunova-teal"
           >
             Request a consultation

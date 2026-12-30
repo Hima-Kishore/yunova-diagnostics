@@ -19,12 +19,8 @@ function Contact() {
   const [phone, setPhone] = useState('')
   const [message, setMessage] = useState('')
   const [errors, setErrors] = useState<Record<string, string>>({})
-  const [isSubmitting, setIsSubmitting] = useState(false)
-
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-
-    if (isSubmitting) return
 
     const nextErrors: Record<string, string> = {}
 
@@ -56,7 +52,6 @@ function Contact() {
       'Please contact me regarding my enquiry.',
     ].join('\n')
 
-    setIsSubmitting(true)
     openWhatsAppEnquiry(enquiryMessage)
   }
 
@@ -293,10 +288,9 @@ function Contact() {
 
               <button
                 type="submit"
-                disabled={isSubmitting}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-yunova-navy px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-yunova-teal disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-yunova-navy px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-yunova-teal"
               >
-                {isSubmitting ? 'Opening WhatsApp...' : 'Continue to WhatsApp'}
+                Continue to WhatsApp
                 <Send size={16} />
               </button>
 

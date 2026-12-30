@@ -132,7 +132,7 @@ function About() {
           </div>
 
           <a
-            href="#contact"
+            href={`${import.meta.env.BASE_URL}#contact`}
             className="mt-9 inline-flex items-center gap-2 text-md font-semibold text-yunova-navy transition-colors hover:text-yunova-navy/60"
           >
             Get in touch
