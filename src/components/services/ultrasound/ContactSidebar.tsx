@@ -1,7 +1,7 @@
 import { Clock, MapPin, MessageCircle, Phone } from 'lucide-react'
 
-const PHONE_NUMBER = '+91 99598 98895'
-const WHATSAPP_LINK = 'https://wa.me/919959898895'
+const PHONE_NUMBER = '+91 9666372444'
+const WHATSAPP_LINK = 'https://wa.me/919666372444'
 
 export default function ContactSidebar() {
   return (
@@ -22,7 +22,7 @@ export default function ContactSidebar() {
 
         <div className="mt-6 space-y-4">
           <a
-            href="tel:+919959898895"
+            href="tel:+919666372444"
             className="flex items-center gap-3 text-sm transition hover:text-yunova-aqua"
           >
             <Phone size={18} className="shrink-0 text-yunova-aqua" />
@@ -51,8 +51,11 @@ export default function ContactSidebar() {
             </h3>
 
             <p className="mt-2 text-sm leading-6 text-yunova-ink/60">
-              Dwaraka Nagar, SS Balaji Hospital Lane, beside Sukhibhawa
-              Hospitals, Nizamabad, Telangana.
+              <p>H.No 5-4-45/1, Ground Floor,</p>
+              <p>Beside Sukhibhava Super Speciality Hospital,</p>
+              <p>S.S balaji hospital lane,</p>
+              <p>Dwaraka Nagar, Khaleelwadi,</p>
+              <p>Nizamabad, Telangana 503003.</p>
             </p>
           </div>
         </div>

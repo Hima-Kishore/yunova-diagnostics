@@ -1,10 +1,25 @@
 
+import { useEffect, useState } from 'react'
 import {
   HeartHandshake,
   ScanLine,
   MapPin,
   ArrowUpRight,
 } from 'lucide-react'
+
+import ultrasoundImage from '../assets/images/ultrasound-machine.png'
+import xrayImage from '../assets/images/xray-machine.png'
+
+const aboutImages = [
+  {
+    src: ultrasoundImage,
+    alt: 'Ultrasound diagnostic equipment at YUNOVA',
+  },
+  {
+    src: xrayImage,
+    alt: 'X-ray diagnostic equipment at YUNOVA',
+  },
+]
 
 const values = [
   {
@@ -25,6 +40,15 @@ const values = [
 ]
 
 function About() {
+  const [activeImage, setActiveImage] = useState(0)
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      setActiveImage((current) => (current + 1) % aboutImages.length)
+    }, 4500)
+
+    return () => window.clearInterval(interval)
+  }, [])
+
   return (
     <section
       id="about"
@@ -32,48 +56,57 @@ function About() {
     >
       <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2 lg:gap-20">
 
-        {/* Left: Visual composition */}
-        <div className="relative mx-auto w-full max-w-[540px]">
+        {/* Left: Auto-rotating image carousel */}
+        <div className="mx-auto w-full max-w-[540px]">
 
-          <div className="relative flex aspect-[5/4] items-center justify-center overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#DCEFED] via-[#EAF5F3] to-[#D5E8E8]">
+          <div className="relative aspect-[5/4] overflow-hidden rounded-[2rem] bg-yunova-navy">
 
-            {/* Decorative circles */}
-            <div className="absolute h-80 w-80 rounded-full border border-yunova-teal/10" />
-            <div className="absolute h-64 w-64 rounded-full border border-yunova-teal/15" />
-            <div className="absolute h-44 w-44 rounded-full border border-yunova-teal/20" />
-
-            <div className="relative flex h-28 w-28 items-center justify-center rounded-full bg-white shadow-xl">
-              <ScanLine
-                size={48}
-                strokeWidth={1.3}
-                className="text-yunova-teal"
+            {/* Carousel images with smooth crossfade */}
+            {aboutImages.map((image, index) => (
+              <img
+                key={image.src}
+                src={image.src}
+                alt={image.alt}
+                aria-hidden={activeImage !== index}
+                className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ease-in-out ${
+                  activeImage === index ? 'opacity-100' : 'opacity-0'
+                }`}
               />
-            </div>
+            ))}
 
-            <div className="absolute bottom-6 left-6">
-              <p className="font-manrope text-lg font-bold text-yunova-navy">
+            {/* Bottom gradient */}
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-yunova-navy/90 via-yunova-navy/15 to-transparent" />
+
+            {/* YUNOVA branding */}
+            <div className="absolute bottom-10 left-0 right-0 text-center">
+              <p className="font-manrope text-lg font-bold text-white">
                 YUNOVA
               </p>
-              <p className="text-sm text-yunova-ink/70">
+              <p className="text-sm text-white/75">
                 Advanced Imaging & Diagnostics
               </p>
             </div>
-          </div>
 
-          {/* Location card */}
-          <div className="absolute md:-bottom-3 md:-right-3 flex items-center gap-3 rounded-2xl border border-white/65 bg-white/35 backdrop-blur-sm backdrop-saturate-120 md:p-4 p-2 shadow-lg -bottom-7 -right-4">
-            <div className="flex md:h-11 md:w-11 h-9 w-9 items-center justify-center rounded-xl bg-yunova-teal/10 text-yunova-teal">
-              <MapPin size={21} />
-            </div>
+            {/* Bottom-centred slide indicators */}
+            {aboutImages.length > 1 && (
+              <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-2">
+                {aboutImages.map((image, index) => (
+                  <button
+                    key={image.src}
+                    type="button"
+                    onClick={() => setActiveImage(index)}
+                    aria-label={`Show image ${index + 1}`}
+                    aria-current={activeImage === index ? 'true' : undefined}
+                    className={`h-2 rounded-full transition-all duration-500 ${
+                      activeImage === index
+                        ? 'w-7 bg-white'
+                        : 'w-2 bg-white/50 hover:bg-white/80'
+                    }`}
+                  />
+                ))}
+              </div>
+            )}
 
-            <div>
-              <p className="text-sm font-semibold text-yunova-navy">
-                Nizamabad
-              </p>
-              <p className="text-xs text-yunova-ink/80">
-                Telangana, India
-              </p>
-            </div>
           </div>
         </div>
 
@@ -112,7 +145,7 @@ function About() {
                   key={value.title}
                   className="flex items-start gap-4"
                 >
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-yunova-paper/40 text-yunova-paper border border-white/35">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/35 bg-yunova-paper/40 text-yunova-paper">
                     <Icon size={21} strokeWidth={1.7} />
                   </div>
 

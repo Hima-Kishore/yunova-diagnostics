@@ -2,12 +2,15 @@
 import { useState } from 'react'
 import {
   ArrowUpRight,
-  Scan,
-  Stethoscope,
+  MonitorActivity,
+  UserRoundStethoscope as Stethoscope,
+  BoneFracture,
   ClipboardList,
-  FileSearch,
 } from 'lucide-react'
 import { Link } from 'react-router'
+
+import ultrasoundImage from '../assets/images/ultrasound-machine.png'
+import xrayImage from '../assets/images/xray-machine.png'
 
 import QuickEnquiryModal from './QuickEnquiryModal'
 
@@ -62,9 +65,21 @@ function Services({ onBookNow }: ServicesProps) {
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
 
             {/* Ultrasound */}
-            <article className="group flex flex-col rounded-3xl border border-yunova-navy/60 bg-yunova-navy p-7 transition-all duration-300 hover:-translate-y-1 hover:border-yunova-teal/30 hover:shadow-xl">
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-yunova-teal/20 text-yunova-teal/80 transition-colors group-hover:bg-yunova-paper group-hover:text-yunova-navy">
-                <Scan size={27} strokeWidth={1.7} />
+            <article className="group relative isolate flex flex-col overflow-hidden rounded-3xl border border-yunova-navy/60 bg-yunova-navy p-7 transition-all duration-300 hover:-translate-y-1 hover:border-yunova-teal/30 hover:shadow-xl">
+
+              {/* Background image and fade */}
+              <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-56">
+                <img
+                  src={ultrasoundImage}
+                  alt=""
+                  aria-hidden="true"
+                  className="h-full w-full object-cover object-center"
+                />
+                <div className="absolute inset-0 bg-gradient-to-b from-yunova-navy/10 via-yunova-navy/25 to-yunova-navy" />
+              </div>
+
+              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-yunova-teal/20 text-yunova-paper backdrop-blur-sm transition-colors group-hover:bg-yunova-paper group-hover:text-yunova-navy">
+                <MonitorActivity size={27} strokeWidth={1.7} />
               </div>
 
               <h3 className="mt-7 font-manrope text-xl font-bold text-yunova-paper">
@@ -86,9 +101,19 @@ function Services({ onBookNow }: ServicesProps) {
             </article>
 
             {/* X-ray */}
-            <article className="group flex flex-col rounded-3xl border border-yunova-navy/10 bg-yunova-paper p-7 transition-all duration-300 hover:-translate-y-1 hover:border-yunova-teal/30 hover:shadow-xl">
+            <article className="group relative isolate flex flex-col overflow-hidden rounded-3xl border border-yunova-navy/10 bg-yunova-paper p-7 transition-all duration-300 hover:-translate-y-1 hover:border-yunova-teal/30 hover:shadow-xl">
+              <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-56">
+                <img
+                  src={xrayImage}
+                  alt=""
+                  aria-hidden="true"
+                  className="h-full w-full object-cover object-center"
+                />
+                <div className="absolute inset-0 bg-gradient-to-b from-yunova-paper/10 via-yunova-paper/55 to-yunova-paper" />
+              </div>
+
               <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-yunova-teal/10 text-yunova-teal transition-colors group-hover:bg-yunova-teal group-hover:text-white">
-                <ClipboardList size={27} strokeWidth={1.7} />
+                <BoneFracture size={27} strokeWidth={1.7} />
               </div>
 
               <h3 className="mt-7 font-manrope text-xl font-bold text-yunova-navy">
@@ -137,7 +162,7 @@ function Services({ onBookNow }: ServicesProps) {
             {/* Second Opinion */}
             <article className="group flex flex-col rounded-3xl border border-yunova-navy/10 bg-yunova-paper p-7 transition-all duration-300 hover:-translate-y-1 hover:border-yunova-teal/30 hover:shadow-xl">
               <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-yunova-teal/10 text-yunova-teal transition-colors group-hover:bg-yunova-teal group-hover:text-white">
-                <FileSearch size={27} strokeWidth={1.7} />
+                <ClipboardList size={27} strokeWidth={1.7} />
               </div>
 
               <h3 className="mt-7 font-manrope text-xl font-bold text-yunova-navy">

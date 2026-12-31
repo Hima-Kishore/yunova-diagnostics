@@ -24,7 +24,7 @@ const Footer = () => {
 
           {/* Brand */}
           <div>
-            <a href="/" className="inline-flex flex-col">
+            <a href="/#home" className="inline-flex flex-col">
               <span className="font-manrope text-3xl font-extrabold tracking-tight">
                 YUNOVA<span className="text-yunova-aqua">.</span>
               </span>
@@ -83,10 +83,10 @@ const Footer = () => {
                 Digital X-ray
               </a>
               <a href="/#contact" className="transition-colors hover:text-yunova-aqua">
-                Doctor Consultation
+                Doctor/Radiologist Consultation
               </a>
               <a href="/#contact" className="transition-colors hover:text-yunova-aqua">
-                Second Opinion
+                Second Opinion/Review scans
               </a>
             </div>
           </div>
@@ -102,22 +102,24 @@ const Footer = () => {
               <div className="flex items-start gap-3">
                 <MapPin size={18} className="mt-1 shrink-0 text-yunova-aqua" />
                 <p className="text-sm leading-6 text-white/60">
-                  Dwaraka Nagar, SS Balaji Hospital Lane,
-                  beside Sukhibhawa Hospitals,
-                  Nizamabad, Telangana.
+                  H.No 5-4-45/1, Ground Floor,
+                  Beside Sukhibhava Super Speciality Hospital,
+                  S.S balaji hospital lane, Dwaraka Nagar,
+                  Khaleelwadi, Nizamabad,
+                  Telangana 503003.
                 </p>
               </div>
 
               <a
-                href="tel:+919959898895"
+                href="tel:+919666372444"
                 className="group flex items-center gap-3 text-sm text-white/60 transition-colors hover:text-yunova-aqua"
               >
                 <Phone size={17} className="shrink-0 text-yunova-aqua" />
-                +91 99598 98895
+                +91 9666372444
               </a>
 
               <a
-                href="https://wa.me/919959898895"
+                href="https://wa.me/919666372444"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group inline-flex items-center gap-3 text-sm text-white/60 transition-colors hover:text-yunova-aqua"
@@ -140,10 +142,9 @@ const Footer = () => {
           </p>
 
           <a
-            href="/"
-            className="inline-flex items-center gap-2 text-xs text-white/40 transition-colors hover:text-yunova-aqua"
+            className="inline-flex items-center gap-2 text-xs text-white/40 transition-colors"
           >
-            Nizamabad, Telangana
+            Designed & Managed by <span className="font-bold text-yunova-paper/65 hover:text-yunova-aqua">Hima Kishore</span>
             <ArrowUpRight size={13} />
           </a>
 

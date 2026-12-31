@@ -109,7 +109,7 @@ function Navbar({ onBookNow }: NavbarProps) {
             <img
               src={logo}
               alt="YUNOVA Diagnostics"
-              className="h-auto w-[136px] sm:w-40"
+              className="h-14 w-auto max-w-[150px] object-contain sm:h-16 sm:max-w-[170px]"
             />
           </a>
 

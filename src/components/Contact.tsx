@@ -107,9 +107,10 @@ function Contact() {
                   </h4>
 
                   <p className="mt-2 text-sm leading-7 text-white/65">
-                    Dwaraka Nagar, SS Balaji Hospital Lane,
-                    beside Sukhibhawa Hospitals, Nizamabad,
-                    Telangana.
+                    <p>H.No 5-4-45/1, Ground Floor, </p>
+                    <p>Beside Sukhibhava Super Speciality Hospital,</p>
+                    <p>S.S balaji hospital lane , Dwaraka Nagar,</p>
+                    <p>Khaleelwadi, Nizamabad, Telangana 503003.</p>
                   </p>
                 </div>
               </div>
@@ -126,10 +127,10 @@ function Contact() {
                   </h4>
 
                   <a
-                    href="tel:+919959898895"
+                    href="tel:+919666372444"
                     className="mt-2 inline-block text-sm text-white/65 transition-colors hover:text-yunova-aqua"
                   >
-                    +91 99598 98895
+                    +91 9666372444
                   </a>
                 </div>
               </div>
@@ -146,7 +147,7 @@ function Contact() {
                   </h4>
 
                   <a
-                    href="https://wa.me/919959898895"
+                    href="https://wa.me/919666372444"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mt-2 inline-flex items-center gap-2 text-sm text-white/65 transition-colors hover:text-yunova-aqua"

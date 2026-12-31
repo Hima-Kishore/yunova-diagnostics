@@ -14,8 +14,20 @@ const qualifications = [
     icon: GraduationCap,
   },
   {
-    title: 'IBUS',
-    description: 'Intestinal Bowel Ultrasound certification',
+    title: 'ACFRG',
+    description: 'Advanced Certification in Fetal Radiology & Genetics',
+    institution: 'IRIA, Delhi',
+    icon: Award,
+  },
+  {
+    title: 'GIUC',
+    description: 'Gynaecology & Infertility Ultrasound Certificate Course',
+    institution: 'Nagpur',
+    icon: Award,
+  },
+  {
+    title: 'Certification in IBUS',
+    description: 'Intestinal Bowel Ultrasound',
     institution: 'IBD Center, AIG Hospitals, Hyderabad',
     icon: Award,
   },
