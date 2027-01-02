@@ -1,66 +1,170 @@
+export interface ExaminationItem {
+  name: string
+  subcategories?: string[]
+  subcategoryMode?: 'right-left-both'
+}
+
 export interface ExaminationGroup {
   title: string
-  examinations: string[]
+  examinations: (string | ExaminationItem)[]
 }
 
 export const examinationGroups: ExaminationGroup[] = [
   {
     title: 'General Ultrasound',
     examinations: [
-      'Abdomen with pelvis',
-      'TVS',
-      'Follicular study',
-      'Abdomen with PVR',
-      'KUB',
-      'KUB with PVR',
-      'Chest',
-      'Neurosonogram',
+      'USG Abdomen & Pelvis',
+      'USG Whole Abdomen with PVR',
+      'USG Pelvis',
+      'USG KUB',
+      'USG KUB with PVR',
+      'USG Chest',
     ],
   },
+
   {
-    title: 'Small Parts',
+    title: 'Small Parts Ultrasound',
     examinations: [
-      'Neck',
-      'Thyroid',
-      'Breast (single / both)',
-      'Any swelling',
-      'Perianal region',
-      'Scrotum',
-      'Limb (upper or lower limb)',
-      'Penile USG',
-      'Paediatric hip',
-      'Knee USG',
-      'Shoulder USG',
-      'Elbow USG',
-      'Ankle USG',
-      'Achilles tendon integrity',
-      'Foreign body detection',
-      'Pleural effusion quantification / marking',
-      'Varicose veins marking',
+      {
+        name: 'Sono Mammogram (Breast)',
+        subcategories: ['Right', 'Left', 'Both'],
+        subcategoryMode: 'right-left-both',
+      },
+      'Neck / Thyroid Ultrasound',
+      'Swelling / Mass – Site',
+      'Soft Tissue Ultrasound – Site',
+      'Musculoskeletal (MSK) Ultrasound – Joint',
+      'USG Scrotum',
+      {
+        name: 'Ocular Ultrasound (B-Scan)',
+        subcategories: ['Right', 'Left', 'Both'],
+        subcategoryMode: 'right-left-both',
+      },
     ],
   },
+
   {
-    title: 'Doppler',
+    title: 'Colour Doppler Studies',
     examinations: [
-      'Upper limb / lower limb arterial or venous Doppler (single limb / both limbs)',
-      'DVT detection',
-      'Fetal Doppler',
-      'AV fistula mapping',
-      'AV fistula patency',
-      'Renal Doppler study',
-      'Carotid Doppler',
+      {
+        name: 'AV Fistula Doppler – Creation / Mapping – Site – Right / Left / Both',
+        subcategories: ['Right', 'Left', 'Both'],
+        subcategoryMode: 'right-left-both',
+      },
+      {
+        name: 'AV Fistula Doppler – Patency Status – Site – Right / Left / Both',
+        subcategories: ['Right', 'Left', 'Both'],
+        subcategoryMode: 'right-left-both',
+      },
+      {
+        name: 'Venous Doppler for Varicose Vein Detection – Right / Left / Both',
+        subcategories: ['Right', 'Left', 'Both'],
+        subcategoryMode: 'right-left-both',
+      },
+      {
+        name: 'Colour Doppler Venous System – Upper Limb – Right / Left / Both',
+        subcategories: ['Right', 'Left', 'Both'],
+        subcategoryMode: 'right-left-both',
+      },
+      {
+        name: 'Colour Doppler Verous System – Upper Limb – Right / Left / Both',
+        subcategories: ['Right', 'Left', 'Both'],
+        subcategoryMode: 'right-left-both',
+      },
+      {
+        name: 'Venous Doppler for DVT Detection – Right / Left / Both',
+        subcategories: ['Right', 'Left', 'Both'],
+        subcategoryMode: 'right-left-both',
+      },
     ],
   },
+
   {
-    title: 'Obstetrics',
+    title: 'Elastography Studies',
     examinations: [
-      'Early pregnancy',
-      'NT scan',
-      'TIFFA / Anomaly scan',
-      'Obstetrics / Growth scan',
-      'RPOC detection',
-      'AFI quantification',
-      'BPP',
+      'Liver FibroScan / Elastography',
+      'Thyroid Elastography',
+      'Breast Elastography',
+    ],
+  },
+
+  {
+    title: 'Ultrasound-Guided Procedures',
+    examinations: [
+      'USG-Guided FNAC',
+      'USG-Guided Biopsy',
+      'USG-Guided Ascitic / Pleural Diagnostic Tap',
+      'USG-Guided Diagnostic Ascitic Fluid / Pleural Tapping',
+      'USG-Guided Therapeutic Ascitic / Pleural Aspiration / Drainage',
+    ],
+  },
+
+  {
+    title: 'Fetal Medicine',
+    examinations: [
+      {
+        name: 'Early Pregnancy Scan (1st Trimester)',
+        subcategories: ['Singleton', 'Twins'],
+      },
+      {
+        name: 'Viability Scan',
+        subcategories: ['Singleton', 'Twins'],
+      },
+      {
+        name: 'NT Scan',
+        subcategories: ['Singleton', 'Twins'],
+      },
+      {
+        name: 'Early TIFFA (15–18 Weeks)',
+        subcategories: ['Singleton', 'Twins'],
+      },
+      {
+        name: 'TIFFA Scan (19–22 Weeks)',
+        subcategories: ['Singleton', 'Twins'],
+      },
+      {
+        name: 'Late TIFFA Scan',
+        subcategories: ['Singleton', 'Twins'],
+      },
+      {
+        name: 'Fetal Echocardiography',
+        subcategories: ['Singleton', 'Twins'],
+      },
+      {
+        name: 'Antenatal Scan',
+        subcategories: ['Singleton', 'Twins'],
+      },
+      {
+        name: 'Amniotic Fluid Index (AFI)',
+        subcategories: ['Singleton', 'Twins'],
+      },
+      {
+        name: 'Growth Scan',
+        subcategories: ['Singleton', 'Twins'],
+      },
+      {
+        name: 'Biophysical Profile (BPP)',
+        subcategories: ['Singleton', 'Twins'],
+      },
+    ],
+  },
+
+  {
+    title: 'Infertility Screening',
+    examinations: [
+      'Penile Ultrasound',
+      'Follicular Study',
+      'Additional Follicular Follow-up',
+      'Infertility Female Package',
+      'Infertility Male Package',
+    ],
+  },
+
+  {
+    title: 'Neonatal Ultrasound',
+    examinations: [
+      'Neurosonogram (NSG)',
+      'Neonatal Hip Ultrasound',
     ],
   },
 ]

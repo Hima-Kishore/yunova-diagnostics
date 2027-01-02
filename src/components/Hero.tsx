@@ -17,9 +17,9 @@ function Hero() {
         {/* Left: Hero content */}
         <div className="relative z-10 max-w-xl">
 
-          <span className="mb-6 inline-flex items-center gap-2 rounded-full border-2 border-yunova-paper/40 bg-white/45 backdrop-blur-xl px-4 py-2 text-sm font-medium text-yunova-paper">
+          <span className="mb-6 inline-flex items-center gap-2 rounded-full border-2 border-yunova-paper/40 bg-white/45 backdrop-blur-xl px-4 py-2 text-md font-medium text-yunova-paper">
             <span className="h-2 w-2 rounded-full bg-yunova-aqua" />
-            YUNOVA DIAGNOSTICS
+            YUNOVA
           </span>
 
           <h1 className="font-manrope text-4xl font-bold leading-tight tracking-tight text-yunova-paper sm:text-5xl lg:text-6xl">
@@ -67,11 +67,14 @@ function Hero() {
 
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-xs font-bold tracking-[0.8em] text-black">
+                <p className="text-sm font-bold tracking-[0.8em] text-black">
                   YUNOVA
                 </p>
+                {/* <p className="mt-2 font-manrope text-md font-semibold text-yunova-navy/75">
+                  Imaging &
+                </p> */}
                 <p className="mt-1 font-manrope text-lg font-semibold text-yunova-navy/90">
-                  Diagnostics
+                  Imaging & Diagnostics
                 </p>
               </div>
 

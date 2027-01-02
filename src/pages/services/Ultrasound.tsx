@@ -34,11 +34,62 @@ export default function Ultrasound() {
   const [message, setMessage] = useState('')
 
   const handleExaminationToggle = (examination: string) => {
-    setSelectedExaminations((current) =>
-      current.includes(examination)
-        ? current.filter((item) => item !== examination)
-        : [...current, examination]
-    )
+    setSelectedExaminations((current) => {
+      const isSelected = current.includes(examination)
+
+      if (isSelected) {
+        // Remove the examination and all its selected subcategories.
+        return current.filter(
+          (item) =>
+            item !== examination &&
+            !item.startsWith(`${examination} — `)
+        )
+      }
+
+      return [...current, examination]
+    })
+  }
+
+  const handleSubcategoryToggle = (
+    examination: string,
+    subcategory: string
+  ) => {
+    const selectedOption = `${examination} — ${subcategory}`
+
+    setSelectedExaminations((current) => {
+      // Deselect an already selected option.
+      if (current.includes(selectedOption)) {
+        return current.filter((item) => item !== selectedOption)
+      }
+
+      let updated = [...current]
+
+      // Right / Left / Both mutual exclusion.
+      if (subcategory === 'Both') {
+        updated = updated.filter(
+          (item) =>
+            item !== `${examination} — Right` &&
+            item !== `${examination} — Left`
+        )
+      }
+
+      if (subcategory === 'Right' || subcategory === 'Left') {
+        updated = updated.filter(
+          (item) => item !== `${examination} — Both`
+        )
+      }
+
+      // Singleton / Twins mutual exclusion.
+      if (subcategory === 'Singleton' || subcategory === 'Twins') {
+        updated = updated.filter(
+          (item) =>
+            item !== `${examination} — Singleton` &&
+            item !== `${examination} — Twins`
+        )
+      }
+
+      return [...updated, selectedOption]
+    })
   }
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -107,6 +158,7 @@ export default function Ultrasound() {
                 groups={examinationGroups}
                 selectedExaminations={selectedExaminations}
                 onToggle={handleExaminationToggle}
+                onSubcategoryToggle={handleSubcategoryToggle}
               />
 
               <AppointmentForm
